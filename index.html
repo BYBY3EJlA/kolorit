@@ -632,6 +632,15 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
   document.addEventListener("click",function(e){if(!hdr.contains(e.target))menu(false)});
 
+  // цели Метрики: нажатия на телефоны и переходы в MAX
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest("a[href]"):null;if(!a||typeof window.ym!=="function")return;
+    var h=a.getAttribute("href");
+    if(h.indexOf("tel:")===0)ym(114763669,"reachGoal","call",{phone:h.slice(4)});
+    else if(h.indexOf("max.ru/u/")>-1)ym(114763669,"reachGoal","max_admin");
+    else if(h.indexOf("max.ru/")>-1)ym(114763669,"reachGoal","max_bot");
+  });
+
   // появление блоков при прокрутке
   var items=document.querySelectorAll(".rv");
   if("IntersectionObserver" in window){

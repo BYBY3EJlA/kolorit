@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — ТЦ «Колорит»</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#122a6e">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+  @font-face{font-family:'Onest';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+  @font-face{font-family:'Onest';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  :root{--yellow:#f5c11a;--ink:#1a2440;--display:Unbounded,Onest,"Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:flex;flex-direction:column;font:17px/1.6 Onest,"Segoe UI",Roboto,Arial,sans-serif;color:rgba(255,255,255,.86);background:linear-gradient(180deg,#122a6e 0%,#0a1a4c 100%);overflow-x:hidden}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0}
+  header img{display:block;height:44px;width:auto;background:#fff;border-radius:12px;padding:5px 10px}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0 0}
+  h1{margin:0 0 14px;font:800 clamp(28px,4.8vw,58px)/1.06 var(--display);letter-spacing:-.04em;color:#fff;max-width:13em;text-wrap:balance}
+  p{margin:0 0 28px;max-width:34em;font-size:18px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .25s,background .25s,border-color .25s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn.sun{background:var(--yellow);color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .btn.glass{border-color:rgba(255,255,255,.6);color:#fff;background:rgba(255,255,255,.12)}
+  .btn.glass:hover{background:rgba(255,255,255,.24);border-color:#fff}
+  /* огромные цифры, в которых видно фото кафе зимним вечером */
+  .num{margin:36px 0 -.16em;font:900 clamp(120px,34vw,520px)/.8 var(--display);letter-spacing:-.06em;text-align:center;white-space:nowrap;color:rgba(255,255,255,.14);background:url(/img/big_c1.jpg) 50% 62%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:brightness(1.25) saturate(1.15);user-select:none;pointer-events:none}
+  @media (max-width:640px){body{font-size:16px}.wrap{padding:0 16px}header img{height:36px}p{font-size:17px}.actions .btn{flex:1 1 100%}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/" aria-label="ТЦ «Колорит», на главную"><img src="/logo_wide.png" alt="Торговый центр «Колорит»"></a></div></header>
+<main>
+  <div class="wrap">
+    <h1>Такой страницы у нас нет</h1>
+    <p>Возможно, в адресе опечатка или страницу убрали. Магазины, адреса, часы работы и телефоны есть на главной.</p>
+    <div class="actions">
+      <a class="btn sun" href="/">На главную</a>
+      <a class="btn glass" href="/#magaziny">Адреса и часы</a>
+      <a class="btn glass" href="tel:+79186364245">Позвонить: 8 918 636-42-45</a>
+    </div>
+  </div>
+  <div class="num" aria-hidden="true">404</div>
+</main>
+</body>
+</html>

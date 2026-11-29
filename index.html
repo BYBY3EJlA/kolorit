@@ -143,6 +143,8 @@
   .dep.big{grid-column:span 2;grid-row:span 2}
   .dep.big h3{font-size:clamp(22px,2.7vw,34px);font-weight:800}
   .dep.big p{font-size:17px;max-width:30em}
+  /* в узких колонках заголовок малой плитки уменьшается вместе с экраном, чтобы длинное слово не рвалось */
+  @media (min-width:901px){.dep h3{font-size:clamp(14px,1.6vw,18px)}}
   .dep .floor{position:absolute;top:16px;right:16px;font-size:13px;font-weight:500;padding:3px 11px;border-radius:999px;background:rgba(9,16,44,.6);backdrop-filter:blur(4px)}
 
   /* доставка */
@@ -350,6 +352,12 @@
     .reel img{width:186px;height:248px;margin-right:12px}
     .reel img.wide{width:330px}
     .shop .ph{height:180px}
+  }
+  /* телефоны шириной до 400 px: плиткам отделов чуть меньше поля и шрифт, чтобы «Супермаркет» помещался целиком */
+  @media (max-width:400px){
+    .dep{padding:12px}
+    .dep h3{font-size:clamp(11.5px,3.6vw,14px);padding-left:8px;border-left-width:3px}
+    .dep p{padding-left:11px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}

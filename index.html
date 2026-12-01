@@ -124,6 +124,8 @@
   .btn.ghost{border-color:var(--line);color:var(--ink);background:#fff}
   .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
   .btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+  .sharemsg{flex-basis:100%;margin:2px 0 0;font-size:15px;color:#fff}
+  .sharemsg:empty{display:none}
 
   /* секции */
   section{padding:84px 0;position:relative}
@@ -607,6 +609,8 @@
       <div class="actions">
         <a class="btn sun" href="tel:+79186364245">Позвонить: 8 918 636-42-45</a>
         <!--max--><a class="btn glass" href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">Написать в MAX</a><!--/max-->
+        <button class="btn glass" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Поделиться сайтом</span></button>
+        <p class="sharemsg" id="sharemsg" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="fcols">
@@ -700,6 +704,22 @@
     if(h.indexOf("tel:")===0)ym(114763669,"reachGoal","call",{phone:h.slice(4)});
     else if(h.indexOf("max.ru/u/")>-1)ym(114763669,"reachGoal","max_admin");
     else if(h.indexOf("max.ru/")>-1)ym(114763669,"reachGoal","max_bot");
+  });
+
+  // «Поделиться сайтом»: адрес отдаём русскими буквами. В поле url Web Share браузер переписал бы его
+  // в xn--…, поэтому адрес идёт только в text. На телефоне открывается меню «Отправить», на компьютере
+  // адрес копируется в буфер.
+  var SITE="https://тцколорит.рф",sb=document.getElementById("share"),sm=document.getElementById("sharemsg"),smT=0;
+  function shareMsg(t){sm.textContent=t;clearTimeout(smT);smT=setTimeout(function(){sm.textContent=""},4000)}
+  function copyAddr(){
+    var done=function(){shareMsg("Адрес скопирован: тцколорит.рф")};
+    var fallback=function(){var ta=document.createElement("textarea");ta.value=SITE;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();ok?done():shareMsg("Адрес сайта: тцколорит.рф")};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(SITE).then(done,fallback);else fallback();
+  }
+  sb.addEventListener("click",function(){
+    var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+    if(touch&&navigator.share){navigator.share({title:"ТЦ «Колорит»",text:"ТЦ «Колорит», аул Кошехабль: стройматериалы, супермаркет, кафе. "+SITE}).catch(function(e){if(e&&e.name!=="AbortError")copyAddr()})}
+    else copyAddr();
   });
 
   // появление блоков при прокрутке

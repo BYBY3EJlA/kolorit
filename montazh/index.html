@@ -325,7 +325,6 @@
   #dostavka .bgword{left:auto;right:-.03em}
   #foto .bgword{color:rgba(255,255,255,.075)}
   #magaziny .bgword{left:auto;right:-.03em}
-  /* подвал: тёмный лист внахлёст, три магазина и огромное слово, в буквах которого видно фото кафе */
   #magaziny{padding-bottom:140px}
   /* отзывы: живые блоки Яндекс Карт (строительный и супермаркет), над каждым табличка магазина внахлёст */
   #otzyvy{margin-top:-52px;padding:118px 0 160px;border-radius:52px 52px 0 0;background:var(--cool);z-index:2;overflow:clip}
@@ -334,27 +333,33 @@
   .rev iframe{display:block;width:100%;height:560px;border:0;border-radius:var(--r);background:#fff;box-shadow:0 18px 44px rgba(18,42,110,.14)}
   .rev .more{display:inline-block;margin:12px 0 0 6px;font-size:15px;font-weight:700}
   .swipe{display:none;margin:-18px 0 22px;color:var(--muted);font-size:15px}
-  footer{position:relative;z-index:3;margin-top:-52px;padding:96px 0 0;border-radius:52px 52px 0 0;overflow:clip;color:rgba(255,255,255,.82);background:linear-gradient(180deg,#122a6e 0%,#0a1a4c 100%)}
-  .fhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px;margin-bottom:56px}
-  .fbig{margin:0;font:800 clamp(28px,4.8vw,62px)/1.04 var(--display);letter-spacing:-.04em;color:#fff;max-width:11em;text-wrap:balance}
-  .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .fcol{padding-top:20px;border-top:4px solid var(--c)}
-  .fcol h3{margin:0 0 12px;font:700 18px/1.2 var(--display);letter-spacing:-.03em;color:#fff}
-  .fcol p{margin:0 0 12px;font-size:16px;line-height:1.5}
-  .fcol .st{margin:0 0 12px;padding:5px 13px;background:rgba(255,255,255,.12);box-shadow:none;color:#fff;font-size:14px}
-  .ftel{display:inline-block;font:600 19px/1.2 var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .25s}
+  /* подвал: последний белый лист внахлёст, на нём тёмная карточка шириной с основную часть сайта.
+     В карточке слева заголовок и кнопки, справа три магазина строками на цветных линиях, внизу строка со ссылками */
+  footer{position:relative;z-index:3;margin-top:-52px;padding:64px 0 30px;border-radius:52px 52px 0 0;background:#fff}
+  .fcard{overflow:hidden;border-radius:36px;color:rgba(255,255,255,.82);background:linear-gradient(180deg,#122a6e 0%,#0a1a4c 100%);box-shadow:0 26px 60px rgba(18,42,110,.28)}
+  .fmain{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);gap:64px;align-items:start;padding:56px 56px 50px}
+  .fbig{margin:0;font:800 clamp(28px,3.3vw,42px)/1.06 var(--display);letter-spacing:-.04em;color:#fff;text-wrap:balance}
+  .fcta .clock{margin:16px 0 0;font-size:16px}
+  .fcta .actions{flex-direction:column;margin-top:28px}
+  .fcta .actions .btn{flex:none}
+  .fshops{list-style:none;margin:0;padding:0}
+  .fcol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:18px 0 26px;border-top:4px solid var(--c)}
+  .fcol:last-child{padding-bottom:0}
+  .fcol h3{margin:0 0 8px;font:700 20px/1.2 var(--display);letter-spacing:-.03em;color:#fff}
+  .fcol p{margin:0;font-size:16px;line-height:1.5}
+  .fside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .fcol .st{margin:0;padding:5px 13px;background:rgba(255,255,255,.12);box-shadow:none;color:#fff;font-size:14px}
+  .ftel{display:inline-block;font:600 20px/1.2 var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .25s}
   .ftel:hover{border-color:var(--c)}
-  .fline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
+  .fline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:20px 56px 22px;background:rgba(4,12,44,.34);font-size:15px}
   .fline img{height:38px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+  .flinks{display:flex;flex-wrap:wrap;gap:10px 28px}
   .clock b{font-family:var(--display);font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
-  .fnote{margin:18px 0 0;max-width:60em;font-size:13px;line-height:1.5;color:rgba(255,255,255,.6)}
-  .fnote a{color:rgba(255,255,255,.86);text-underline-offset:3px}
+  .fnote{margin:18px 4px 0;max-width:62em;font-size:13px;line-height:1.5;color:var(--muted)}
+  .fnote a{text-underline-offset:3px}
   .flink{color:#fff;font-weight:600;text-underline-offset:4px}
   .up{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:999px;transition:background .25s,border-color .25s}
   .up:hover{background:rgba(255,255,255,.14);border-color:#fff}
-  .fword{margin:30px 0 -.15em;font:900 clamp(52px,15.4vw,182px)/.8 var(--display);letter-spacing:-.05em;text-align:center;white-space:nowrap;color:rgba(255,255,255,.14);background:rgba(255,255,255,.14) 50% 62%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:brightness(1.25) saturate(1.15);user-select:none;pointer-events:none;will-change:transform}
-  /* фото внутри букв подгружается, только когда до подвала осталось немного: при открытии страницы оно не нужно */
-  .fword.bg{background-image:url(/img/big_c1.jpg)}
 
   @media (max-width:900px){
     .deps{grid-template-columns:1fr 1fr;grid-auto-rows:210px}
@@ -378,6 +383,9 @@
     .js .rv.left,.js .rv.right{transform:translateY(36px)}
     .mapbox{min-height:0;height:340px}
     .shoplist{gap:36px}
+    .fmain{grid-template-columns:1fr;gap:40px;padding:40px 36px 38px}
+    .fcta .actions{flex-direction:row}
+    .fline{padding:18px 36px 20px}
   }
   @media (max-width:1160px){
     .mbtn{display:block}
@@ -433,12 +441,19 @@
     .perks div{padding:20px 20px 22px;border-left:0}
     .perks div:nth-child(n+2){border-top:1px solid rgba(255,255,255,.16)}
     #magaziny{padding-bottom:96px}
-    footer{margin-top:-32px;border-radius:32px 32px 0 0;padding-top:64px}
-    .fhead{margin-bottom:40px}
-    .fcols{grid-template-columns:1fr;gap:30px}
-    .fline{margin-top:40px}
-    .up{margin-left:0}
-    .fword{margin-top:22px}
+    footer{margin-top:-32px;border-radius:32px 32px 0 0;padding:40px 0 24px}
+    .fcard{border-radius:26px}
+    .fmain{gap:32px;padding:30px 20px 28px}
+    .fcta .actions{flex-direction:column;margin-top:22px}
+    .fcol{grid-template-columns:1fr;padding:16px 0 22px}
+    .fcol h3{font-size:18px}
+    .fside{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
+    /* строка подвала на телефоне: логотип и «Наверх», под ними ссылки, ниже название */
+    .fline{gap:16px 20px;padding:18px 20px 20px}
+    .fline .up{order:1}
+    .flinks{order:2;flex-basis:100%;gap:10px 22px}
+    .fname{order:3;flex-basis:100%;font-size:14px;color:rgba(255,255,255,.66)}
+    .fline .w{display:none}
     #foto{padding-bottom:116px}
     .bgword{top:18px}
     .shots{height:400px}
@@ -605,7 +620,6 @@
     .two{gap:48px}
   }
 </style>
-<noscript><style>.fword{background-image:url(/img/big_c1.jpg)}</style></noscript>
 
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -856,47 +870,65 @@
 
 <footer>
   <div class="wrap">
-    <div class="fhead rv">
-      <h2 class="fbig">Ждём вас каждый день</h2>
-      <div class="actions">
-        <a class="btn sun" href="tel:+79186364245">Позвонить: 8 918 636-42-45</a>
-        <a class="btn glass" href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">Написать в MAX</a>
-        <button class="btn glass" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Поделиться сайтом</span></button>
-        <p class="sharemsg" id="sharemsg" role="status" aria-live="polite"></p>
+    <div class="fcard">
+      <div class="fmain">
+        <div class="fcta rv">
+          <h2 class="fbig">Ждём вас каждый день</h2>
+          <p class="clock" id="clockbox" hidden>В Кошехабле сейчас <b id="clock"></b></p>
+          <div class="actions">
+            <a class="btn sun" href="tel:+79186364245">Позвонить: 8 918 636-42-45</a>
+            <a class="btn glass" href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">Написать в MAX</a>
+            <button class="btn glass" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Поделиться сайтом</span></button>
+            <p class="sharemsg" id="sharemsg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        
+        <ul class="fshops">
+          <li class="fcol rv" style="--c:#6f9bff" data-open="480" data-close="1200">
+            <div>
+              <h3>Строительный магазин</h3>
+              <p>ул. Дружбы Народов, 39<br>каждый день с 8:00 до 20:00</p>
+            </div>
+            <div class="fside">
+              <a class="ftel" href="tel:+79189238005">8 918 923-80-05</a>
+              <p class="st"><i></i><span>Работает каждый день</span></p>
+            </div>
+          </li>
+          <li class="fcol rv" style="--c:var(--green);--d:.1s" data-open="480" data-close="1380">
+            <div>
+              <h3>Супермаркет</h3>
+              <p>ул. Дружбы Народов, 45<br>каждый день с 8:00 до 23:00</p>
+            </div>
+            <div class="fside">
+              <a class="ftel" href="tel:+79186364245">8 918 636-42-45</a>
+              <p class="st"><i></i><span>Работает каждый день</span></p>
+            </div>
+          </li>
+          <li class="fcol rv" style="--c:var(--yellow);--d:.2s" data-open="540" data-close="1380">
+            <div>
+              <h3>Кафе и пекарня</h3>
+              <p>рядом с супермаркетом<br>каждый день с 9:00 до 23:00</p>
+            </div>
+            <div class="fside">
+              <a class="ftel" href="tel:+79182914433">8 918 291-44-33</a>
+              <p class="st"><i></i><span>Работает каждый день</span></p>
+            </div>
+          </li>
+        </ul>
       </div>
-    </div>
-    <div class="fcols">
-      <div class="fcol rv" style="--c:#6f9bff" data-open="480" data-close="1200">
-        <h3>Строительный магазин</h3>
-        <p class="st"><i></i><span>Каждый день с 8:00 до 20:00</span></p>
-        <p>ул. Дружбы Народов, 39<br>каждый день с 8:00 до 20:00</p>
-        <a class="ftel" href="tel:+79189238005">8 918 923-80-05</a>
+      <div class="fline">
+        <img src="/logo_wide.png" width="280" height="86" alt="">
+        <span class="fname">ТЦ «Колорит», аул Кошехабль</span>
+        <span class="flinks">
+          <a class="flink" href="/dveri/">Двери</a>
+          <a class="flink" href="/montazh/">Монтаж<span class="w"> под ключ</span></a>
+          <a class="flink" href="/#partneram">Сотрудничество</a>
+        </span>
+        <a class="up" href="#">Наверх</a>
       </div>
-      <div class="fcol rv" style="--c:var(--green);--d:.1s" data-open="480" data-close="1380">
-        <h3>Супермаркет</h3>
-        <p class="st"><i></i><span>Каждый день с 8:00 до 23:00</span></p>
-        <p>ул. Дружбы Народов, 45<br>каждый день с 8:00 до 23:00</p>
-        <a class="ftel" href="tel:+79186364245">8 918 636-42-45</a>
-      </div>
-      <div class="fcol rv" style="--c:var(--yellow);--d:.2s" data-open="540" data-close="1380">
-        <h3>Кафе и пекарня</h3>
-        <p class="st"><i></i><span>Каждый день с 9:00 до 23:00</span></p>
-        <p>рядом с супермаркетом<br>каждый день с 9:00 до 23:00</p>
-        <a class="ftel" href="tel:+79182914433">8 918 291-44-33</a>
-      </div>
-    </div>
-    <div class="fline">
-      <img src="/logo_wide.png" width="280" height="86" alt="">
-      <span>ТЦ «Колорит», аул Кошехабль</span>
-      <span class="clock" id="clockbox" hidden>В Кошехабле сейчас <b id="clock"></b></span>
-      <a class="flink" href="/dveri/">Двери</a>
-      <a class="flink" href="/montazh/">Монтаж под ключ</a>
-      <a class="flink" href="/#partneram">Сотрудничество</a>
-      <a class="up" href="#">Наверх</a>
     </div>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
   </div>
-  <div class="fword" aria-hidden="true">КОЛОРИТ</div>
 </footer>
 
 <script>
@@ -1061,16 +1093,9 @@
 
   // полоса прокрутки
   var bar=document.getElementById("progress"),tick=false;
-  // фото для огромного слова в подвале: подгружаем, когда до него остаётся около двух экранов
-  var fw=document.querySelector(".fword");
-  if("IntersectionObserver" in window){
-    var io3=new IntersectionObserver(function(es){if(es[0].isIntersecting){fw.classList.add("bg");io3.disconnect()}},{rootMargin:"1500px 0px"});
-    io3.observe(fw);
-  }else fw.classList.add("bg");
-  var ghosts=document.querySelectorAll(".bgword,.fword");
+  var ghosts=document.querySelectorAll(".bgword");
   function onScroll(){tick=false;var vh=innerHeight,max=root.scrollHeight-vh;bar.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
     if(!calm)Array.prototype.forEach.call(ghosts,function(g,i){var r=g.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
-      if(g.classList.contains("fword")){g.style.transform="translateY("+(Math.max(0,Math.min(320,r.bottom-vh))*.45).toFixed(1)+"px)";return}
       g.style.transform="translateX("+((r.top-vh*.3)*(i%2?-.14:.14)).toFixed(1)+"px)"});}
   addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   addEventListener("resize",onScroll);onScroll();

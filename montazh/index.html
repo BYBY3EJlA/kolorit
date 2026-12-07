@@ -70,8 +70,9 @@
   /* шапка */
   .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);box-shadow:0 2px 18px rgba(18,42,110,.10)}
   .top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+  .top .logo{flex-shrink:0}
   .top .logo img{height:44px;width:auto;display:block}
-  .top nav{display:flex;gap:26px;margin-left:auto}
+  .top nav{display:flex;gap:22px;margin-left:auto}
   .top nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;position:relative;padding:6px 0}
   .top nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
   .top nav a:hover:after{transform:scaleX(1)}
@@ -152,6 +153,15 @@
   .dep:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,16,44,.9) 0%,rgba(9,16,44,.45) 42%,rgba(9,16,44,0) 72%)}
   .dep h3{margin:0 0 6px;font-family:var(--display);font-size:18px;line-height:1.18;font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere;padding-left:14px;border-left:5px solid var(--c)}
   .dep p{margin:0;font-size:15px;line-height:1.4;opacity:.92;padding-left:19px}
+  /* ссылка на страницу «Двери» под плитками отделов: настоящее фото стенда, текст и кнопка */
+  .dband{display:grid;grid-template-columns:132px minmax(0,1fr) auto;grid-template-areas:"img t go";align-items:center;gap:0 28px;margin-top:16px;padding-right:28px;overflow:hidden;border-radius:var(--r);background:var(--yellow);color:var(--ink);text-decoration:none}
+  .dband img{grid-area:img;display:block;width:132px;height:132px;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .dband:hover img{transform:scale(1.09)}
+  .dband .t{grid-area:t;padding:14px 0}
+  .dband b{display:block;font:800 clamp(20px,2.3vw,28px)/1.1 var(--display);letter-spacing:-.035em}
+  .dband .t span{display:block;margin-top:6px;font-size:16px;line-height:1.4}
+  .dband .go{grid-area:go}
+  .dband:hover .go{background:var(--blue-ink)}
   .dep.big{grid-column:span 2;grid-row:span 2}
   .dep.big h3{font-size:clamp(22px,2.7vw,34px);font-weight:800}
   .dep.big p{font-size:17px;max-width:30em}
@@ -338,6 +348,7 @@
   .fline img{height:38px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
   .clock b{font-family:var(--display);font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
   .fnote{margin:18px 0 0;max-width:60em;font-size:13px;line-height:1.5;color:rgba(255,255,255,.6)}
+  .fnote a{color:rgba(255,255,255,.86);text-underline-offset:3px}
   .flink{color:#fff;font-weight:600;text-underline-offset:4px}
   .up{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:999px;transition:background .25s,border-color .25s}
   .up:hover{background:rgba(255,255,255,.14);border-color:#fff}
@@ -368,7 +379,7 @@
     .mapbox{min-height:0;height:340px}
     .shoplist{gap:36px}
   }
-  @media (max-width:1120px){
+  @media (max-width:1160px){
     .mbtn{display:block}
     .top .wrap{gap:12px}
     .top .tel{margin-left:auto}
@@ -384,6 +395,11 @@
     .wrap{padding:0 16px}
     .top .wrap{height:60px}
     .top nav{padding:2px 16px 12px}
+    .dband{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"img t" "img go";gap:0 16px;margin-top:10px;padding-right:16px}
+    .dband img{width:104px;height:100%;min-height:150px}
+    .dband .t{padding:14px 0 10px}
+    .dband .t span{font-size:14px}
+    .dband .go{justify-self:start;min-height:42px;margin-bottom:14px;padding:0 16px;font-size:15px}
     .top .tel{margin-left:auto;font-size:15px}
     .top .logo img{height:36px}
     .hero{min-height:calc(100svh - 60px)}
@@ -611,6 +627,7 @@
     <a class="logo" href="/" aria-label="ТЦ «Колорит», на главную"><img src="/logo_wide.png" width="280" height="86" alt="Торговый центр «Колорит»"></a>
     <nav id="mnav" aria-label="Разделы">
       <a href="/#otdely">Отделы</a>
+      <a href="/dveri/">Двери</a>
       <a href="/#dostavka">Доставка</a>
       <a href="/montazh/" aria-current="page">Услуги</a>
       <a href="/#foto">Фото</a>
@@ -872,11 +889,12 @@
       <img src="/logo_wide.png" width="280" height="86" alt="">
       <span>Торговый центр «Колорит», аул Кошехабль</span>
       <span class="clock" id="clockbox" hidden>В Кошехабле сейчас <b id="clock"></b></span>
+      <a class="flink" href="/dveri/">Двери</a>
       <a class="flink" href="/montazh/">Монтаж под ключ</a>
       <a class="flink" href="/#partneram">Сотрудничество</a>
       <a class="up" href="#">Наверх</a>
     </div>
-    <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+    <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
   </div>
   <div class="fword" aria-hidden="true">КОЛОРИТ</div>
 </footer>
@@ -1010,8 +1028,8 @@
   document.addEventListener("click",function(e){
     var a=e.target.closest?e.target.closest("a[href]"):null;if(!a||typeof window.ym!=="function")return;
     var h=a.getAttribute("href");
-    // заявка из раздела «Услуги мастеров» или со страницы «Монтаж»: отдельная цель, помимо общей «звонок» или «MAX»
-    if(a.closest("#uslugi,[data-goal=uslugi]")&&(h.indexOf("tel:")===0||h.indexOf("max.ru/")>-1))ym(114763669,"reachGoal","uslugi",{via:h.indexOf("tel:")===0?"tel":"max"});
+    // заявка из раздела «Монтаж под ключ», со страницы «Монтаж» или «Двери»: отдельная цель (имя — в data-goal), помимо общей «звонок» или «MAX»
+    var g=a.closest("#uslugi,[data-goal]");if(g&&(h.indexOf("tel:")===0||h.indexOf("max.ru/")>-1))ym(114763669,"reachGoal",g.getAttribute("data-goal")||"uslugi",{via:h.indexOf("tel:")===0?"tel":"max"});
     if(h.indexOf("tel:")===0)ym(114763669,"reachGoal","call",{phone:h.slice(4)});
     else if(h.indexOf("max.ru/u/")>-1)ym(114763669,"reachGoal","max_admin");
     else if(h.indexOf("max.ru/")>-1)ym(114763669,"reachGoal","max_bot");

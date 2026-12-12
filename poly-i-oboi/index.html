@@ -379,7 +379,7 @@
     .perks div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
     .row{grid-template-columns:1fr;gap:14px}
     .row:nth-child(even) .mapbox{order:0}
-    .js .rv.left,.js .rv.right{transform:translateY(36px)}
+    .js .rv.left:not(.in),.js .rv.right:not(.in){transform:translateY(36px)}
     .mapbox{min-height:0;height:340px}
     .shoplist{gap:36px}
     .fmain{grid-template-columns:1fr;gap:40px;padding:40px 36px 38px}
@@ -948,6 +948,16 @@
             </div>
             <div class="fside">
               <a class="ftel" href="tel:+79189914433">8 918 991-44-33</a>
+              <p class="st"><i></i><span>Работает каждый день</span></p>
+            </div>
+          </li>
+          <li class="fcol rv" style="--c:#6f9bff;--d:.4s" data-open="480" data-close="1380">
+            <div>
+              <h3>Пиццерия</h3>
+              <p>ул. Дружбы Народов, 43В<br>каждый день с 8:00 до 23:00</p>
+            </div>
+            <div class="fside">
+              <a class="ftel" href="tel:+79884745936">8 988 474-59-36</a>
               <p class="st"><i></i><span>Работает каждый день</span></p>
             </div>
           </li>

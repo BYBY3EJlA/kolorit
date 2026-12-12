@@ -41,6 +41,10 @@
  "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 45","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
  "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:30","closes":"23:00"},
  "hasMenu":"https://xn--h1addlbmjg3a.xn--p1ai/menu/","sameAs":"https://yandex.ru/maps/org/226425227616/"},
+{"@type":"Restaurant","name":"Пиццерия","servesCuisine":"Пицца","url":"https://xn--h1addlbmjg3a.xn--p1ai/menu/","telephone":"+7 988 474-59-36",
+ "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 43В","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
+ "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"},
+ "hasMenu":"https://xn--h1addlbmjg3a.xn--p1ai/menu/","sameAs":"https://yandex.ru/maps/org/193201524313/"},
 {"@type":"Service","name":"Монтаж электрики под ключ","serviceType":"Электромонтажные работы","url":"https://xn--h1addlbmjg3a.xn--p1ai/montazh/","provider":{"@id":"https://xn--h1addlbmjg3a.xn--p1ai/#tc"},"areaServed":[{"@type":"AdministrativeArea","name":"Республика Адыгея"},{"@type":"AdministrativeArea","name":"Краснодарский край"}]},
 {"@type":"Service","name":"Монтаж отопления под ключ","serviceType":"Монтаж систем отопления","url":"https://xn--h1addlbmjg3a.xn--p1ai/montazh/","provider":{"@id":"https://xn--h1addlbmjg3a.xn--p1ai/#tc"},"areaServed":[{"@type":"AdministrativeArea","name":"Республика Адыгея"},{"@type":"AdministrativeArea","name":"Краснодарский край"}]},
 {"@type":"Service","name":"Монтаж водоснабжения под ключ","serviceType":"Монтаж систем водоснабжения","url":"https://xn--h1addlbmjg3a.xn--p1ai/montazh/","provider":{"@id":"https://xn--h1addlbmjg3a.xn--p1ai/#tc"},"areaServed":[{"@type":"AdministrativeArea","name":"Республика Адыгея"},{"@type":"AdministrativeArea","name":"Краснодарский край"}]},
@@ -387,7 +391,7 @@
     .perks div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
     .row{grid-template-columns:1fr;gap:14px}
     .row:nth-child(even) .mapbox{order:0}
-    .js .rv.left,.js .rv.right{transform:translateY(36px)}
+    .js .rv.left:not(.in),.js .rv.right:not(.in){transform:translateY(36px)}
     .mapbox{min-height:0;height:340px}
     .shoplist{gap:36px}
     .fmain{grid-template-columns:1fr;gap:40px;padding:40px 36px 38px}
@@ -714,7 +718,7 @@
   <span class="bgword" aria-hidden="true">рядом</span>
   <div class="wrap">
     <h2 class="sec-h rv">Магазины и адреса</h2>
-    <p class="sec-lead rv" style="--d:.1s">Три «Колорита» и ТеремОК стоят рядом на улице Дружбы Народов. У каждого свой график и телефон. Работаем без выходных, в праздники тоже.</p>
+    <p class="sec-lead rv" style="--d:.1s">Три «Колорита», ТеремОК и Пиццерия стоят рядом на улице Дружбы Народов. У каждого свой график и телефон. Работаем без выходных, в праздники тоже.</p>
     <div class="stores">
       <div class="shoplist">
         <div class="row">
@@ -789,6 +793,24 @@
           </div>
         </article>
         <div class="mapbox rv zoom" style="--d:.12s"><iframe class="map" src="https://yandex.ru/map-widget/v1/?oid=226425227616&amp;ol=biz&amp;z=17" title="ТеремОК на карте" loading="lazy" allowfullscreen></iframe><button class="mapcover" type="button"><span>Двигать карту</span></button></div>
+        </div>
+        <div class="row">
+        <article class="shop nopic rv left" style="--c:var(--red);--d:.2s" id="shop-pizza" data-oid="193201524313" data-open="480" data-close="1380">
+          <p class="st"><i></i><span>Каждый день с 8:00 до 23:00</span></p>
+          <h3>Пиццерия</h3>
+          <p class="kind">Пицца, шаурма, бургеры, супы и салаты, кофе с собой</p>
+          <dl>
+            <dt>Адрес</dt><dd>аул Кошехабль, ул. Дружбы Народов, 43В</dd>
+            <dt>Часы</dt><dd>каждый день с 8:00 до 23:00</dd>
+            <dt>Телефон</dt><dd><a href="tel:+79884745936">8 988 474-59-36</a>, приём заказов</dd>
+            <dt>Меню</dt><dd><a href="menu/">77 позиций с ценами</a></dd>
+          </dl>
+          <div class="links">
+            <a class="btn blue sm" href="https://yandex.ru/maps/org/193201524313/">Открыть в Яндекс Картах</a>
+            <a class="rate" href="https://yandex.ru/maps/org/193201524313/reviews/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c11a" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b class="num" data-n="4.3">4,3</b> в отзывах</a>
+          </div>
+        </article>
+        <div class="mapbox rv zoom" style="--d:.12s"><iframe class="map" src="https://yandex.ru/map-widget/v1/?oid=193201524313&amp;ol=biz&amp;z=17" title="Пиццерия на карте" loading="lazy" allowfullscreen></iframe><button class="mapcover" type="button"><span>Двигать карту</span></button></div>
         </div>
         <p class="botline rv">Наличие и цены строительного магазина можно узнать в чат-боте MAX: <a href="https://max.ru/id010300555521_bot">написать боту</a>. По остальным вопросам пишите администрации: <a href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">личное сообщение в MAX</a>.</p>
       </div>
@@ -871,6 +893,16 @@
             </div>
             <div class="fside">
               <a class="ftel" href="tel:+79189914433">8 918 991-44-33</a>
+              <p class="st"><i></i><span>Работает каждый день</span></p>
+            </div>
+          </li>
+          <li class="fcol rv" style="--c:#6f9bff;--d:.4s" data-open="480" data-close="1380">
+            <div>
+              <h3>Пиццерия</h3>
+              <p>ул. Дружбы Народов, 43В<br>каждый день с 8:00 до 23:00</p>
+            </div>
+            <div class="fside">
+              <a class="ftel" href="tel:+79884745936">8 988 474-59-36</a>
               <p class="st"><i></i><span>Работает каждый день</span></p>
             </div>
           </li>

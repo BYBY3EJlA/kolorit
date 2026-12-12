@@ -310,8 +310,8 @@
   .top .wrap{display:flex;align-items:center;gap:24px;height:68px}
   .top .logo{flex-shrink:0}
   .top .logo img{height:44px;width:auto;display:block}
-  .top nav{display:flex;gap:18px;margin-left:auto}
-  .top nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;position:relative;padding:6px 0}
+  .top nav{display:flex;gap:16px;margin-left:auto}
+  .top nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:6px 0}
   .top nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
   .top nav a:hover:after{transform:scaleX(1)}
   .top .tel{font:600 15px var(--display);letter-spacing:-.02em;text-decoration:none;color:var(--blue);white-space:nowrap}
@@ -400,6 +400,8 @@
   .dband .t span{display:block;margin-top:6px;font-size:16px;line-height:1.4}
   .dband .go{grid-area:go}
   .dband:hover .go{background:var(--blue-ink)}
+  .dband.food{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t go";min-height:132px;padding-left:28px;background:var(--blue-ink);color:#fff}
+  .dband.food .go,.dband.food:hover .go{background:var(--yellow);box-shadow:none}
   .dep.big{grid-column:span 2;grid-row:span 2}
   .dep.big h3{font-size:clamp(22px,2.7vw,34px);font-weight:800}
   .dep.big p{font-size:17px;max-width:30em}
@@ -589,9 +591,9 @@
   .fcol .st{margin:0;padding:5px 13px;background:rgba(255,255,255,.12);box-shadow:none;color:#fff;font-size:14px}
   .ftel{display:inline-block;font:600 20px/1.2 var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .25s}
   .ftel:hover{border-color:var(--c)}
-  .fline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:20px 56px 22px;background:rgba(4,12,44,.34);font-size:15px}
+  .fline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:20px 56px 22px;background:rgba(4,12,44,.34);font-size:15px}
   .fline img{height:38px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
-  .flinks{display:flex;flex-wrap:wrap;gap:10px 28px}
+  .flinks{display:flex;flex-wrap:wrap;gap:10px 20px}
   .clock b{font-family:var(--display);font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
   .fnote{margin:18px 4px 0;max-width:62em;font-size:13px;line-height:1.5;color:var(--muted)}
   .fnote a{text-underline-offset:3px}
@@ -645,6 +647,7 @@
     .dband img{width:104px;height:100%;min-height:150px}
     .dband .t{padding:14px 0 10px}
     .dband .t span{font-size:14px}
+    .dband.food{grid-template-columns:1fr;grid-template-areas:"t" "go";padding-left:16px}
     .dband .go{justify-self:start;min-height:42px;margin-bottom:14px;padding:0 16px;font-size:15px}
     .top .tel{margin-left:auto;font-size:15px}
     .top .logo img{height:36px}
@@ -890,6 +893,7 @@
       <a href="/#otdely">Отделы</a>
       <a href="/dveri/" aria-current="page">Двери</a>
       <a href="/poly-i-oboi/">Полы и обои</a>
+      <a href="/menu/">Меню</a>
       <a href="/#dostavka">Доставка</a>
       <a href="/montazh/">Услуги</a>
       <a href="/#foto">Фото</a>
@@ -1348,6 +1352,7 @@
         <span class="flinks">
           <a class="flink" href="/dveri/">Двери</a>
           <a class="flink" href="/poly-i-oboi/">Полы и обои</a>
+          <a class="flink" href="/menu/">Меню</a>
           <a class="flink" href="/montazh/">Монтаж<span class="w"> под ключ</span></a>
           <a class="flink" href="/#partneram">Сотрудничество</a>
         </span>

@@ -581,7 +581,7 @@ a{color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px}
 .ctmax a{padding:6px 0;color:var(--ink)}
 @media (min-width:1161px){
   .top nav{gap:32px}
-  .top nav a[href$="#foto"],.top nav a[href$="#partneram"],.top nav a[href$="#dostavka"]{display:none}
+  .top nav a[href$="#foto"],.top nav a[href$="partneram/"],.top nav a[href$="#dostavka"]{display:none}
 }
 
 /* кнопки */
@@ -1015,6 +1015,23 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   .nsm{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding:0 0 14px}
   .top nav .nsm a{padding:10px 0;border-top:0;font:500 18px/1.25 var(--face);color:rgba(255,255,255,.86)}
 }
+
+/* короткая главная (13.12): услуги без описаний, отделы на телефоне плиткой в два столбца, адреса без фото */
+#uslugi .svc li{padding-bottom:14px}
+.mline{margin:0 0 22px;font-size:17px}
+@media (max-width:640px){
+  .sg{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .sg .g5,.sg .g7{grid-column:auto}
+  .sg img,.sg .g7:nth-child(3) img,.sg .g5:nth-child(4) img{height:150px}
+  .sg h3{margin:12px 0 0;font-size:25px;line-height:1}
+  .sg p{display:none}
+  .shop .ph{display:none}
+  .shoplist{gap:38px}
+  .mshots{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .mshots figure:nth-child(1){grid-column:auto}
+  .mshots img,.mshots figure:nth-child(1) img,.mshots figure:nth-child(2) img{aspect-ratio:3/4}
+  .mshots figure .tag,.mshots figure:nth-child(2) .tag,.mshots figure:nth-child(3) .tag{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -1039,7 +1056,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
       <a href="#dostavka">Доставка</a>
       <a href="montazh/">Услуги</a>
       <a href="#foto">Фото</a>
-      <a href="#partneram">Сотрудничество</a>
+      <a href="partneram/">Сотрудничество</a>
       <a href="#magaziny">Адреса</a>
       <a href="#otzyvy">Отзывы</a>
     </nav>
@@ -1161,13 +1178,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <h2 class="sec-h rv">Монтаж под ключ</h2>
         <p class="sec-lead rv" style="--d:.1s">Электрика, отопление, водоснабжение, канализация и укладка керамогранита любой сложности: в доме, квартире или на объекте. Работаем в Республике Адыгея и Краснодарском крае.</p>
         <ul class="svc">
-          <li class="rv" style="--c:var(--yellow)"><h3>Электрика</h3><p>Проводка в доме, квартире или на объекте целиком: щиток и автоматы, разводка, освещение.</p></li>
-          <li class="rv" style="--c:var(--red);--d:.06s"><h3>Отопление</h3><p>Система отопления целиком: радиаторы, тёплый пол, обвязка котла, насосы и коллекторы. Газ подключает газовая служба.</p></li>
-          <li class="rv" style="--c:var(--blue);--d:.12s"><h3>Водоснабжение</h3><p>Вода в дом от скважины до крана: насосные станции, разводка труб, бойлеры, фильтры.</p></li>
-          <li class="rv" style="--c:var(--green);--d:.18s"><h3>Канализация и сантехника</h3><p>Канализация в доме и на участке, монтаж сантехники в ванных и санузлах целиком.</p></li>
-          <li class="rv" style="--c:var(--ink);--d:.24s"><h3>Укладка керамогранита</h3><p>Полы и стены в доме, квартире или на объекте, ванные и санузлы целиком. Керамогранит, клей и затирку подберём в магазине.</p></li>
+          <li class="rv" style="--c:var(--yellow)"><h3>Электрика</h3></li>
+          <li class="rv" style="--c:var(--red);--d:.06s"><h3>Отопление</h3></li>
+          <li class="rv" style="--c:var(--blue);--d:.12s"><h3>Водоснабжение</h3></li>
+          <li class="rv" style="--c:var(--green);--d:.18s"><h3>Канализация и сантехника</h3></li>
+          <li class="rv" style="--c:var(--ink);--d:.24s"><h3>Укладка керамогранита</h3></li>
         </ul>
-        <p class="pnote rv">Берём работы с объёмом: дом, квартира, этаж или система целиком. На разовую мелочь вроде одной розетки или одного унитаза мастера не выезжают.</p>
         <p class="unote rv">Работы выполняют мастера-партнёры «Колорита». Смету, сроки и оплату работ вы согласуете с мастером напрямую.</p>
         <p class="mmore rv"><a class="btn blue" href="montazh/">Подробнее о монтаже и фото работ</a></p>
       </div>
@@ -1179,11 +1195,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         </div>
         <div class="mcard rv">
           <h3>Как заказать работы</h3>
-          <ol class="steps">
-            <li><b>Оставьте заявку</b><span>Позвоните или напишите в MAX: какой объект и что нужно сделать.</span></li>
-            <li><b>Мастер посчитает смету</b><span>Приедет на замер, назовёт сроки и стоимость работ.</span></li>
-            <li><b>Материалы привезём мы</b><span>Соберём всё по списку мастера и доставим на объект.</span></li>
-          </ol>
+          <p class="mline">Позвоните или напишите в MAX: мастер приедет на замер и посчитает смету, материалы привезём мы.</p>
           <div class="actions">
             <a class="btn sun" href="tel:+79186364245">Позвонить: 8 918 636-42-45</a>
             <a class="btn glass" href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">Написать в MAX</a>
@@ -1192,11 +1204,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
       </div>
     </div>
   </div>
-  
-  <div class="works">
-    <div class="wrap"><h3 class="reel-h">Работы наших мастеров</h3></div>
-    <div class="reelbox"><div class="reel"><div class="run"><img src="img/m4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m8.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/m6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m4.jpg" alt="Два газовых котла каскадом" loading="lazy" decoding="async"><img src="img/m10.jpg" alt="Фильтр и разводка воды" loading="lazy" decoding="async"><img src="img/m5.jpg" alt="Котельная: котёл, коллектор и бойлер" loading="lazy" decoding="async"><img src="img/m8.jpg" alt="Обвязка двух котлов и коллектор" class="wide" loading="lazy" decoding="async"><img src="img/m6.jpg" alt="Котельная: коллектор и трубы в изоляции" loading="lazy" decoding="async"><img src="img/m9.jpg" alt="Котельная с двумя котлами" loading="lazy" decoding="async"><img src="img/m11.jpg" alt="Коллектор отопления с насосами" loading="lazy" decoding="async"><img src="img/m7.jpg" alt="Два котла и коллектор отопления" loading="lazy" decoding="async"><img src="img/m4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m8.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/m6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/m7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div></div>
-  </div>
 </section>
 
 <section id="foto">
@@ -1204,47 +1211,8 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   <div class="wrap">
     <h2 class="sec-h rv">Загляните внутрь</h2>
     <p class="sec-lead rv" style="--d:.1s">Так выглядят наши магазины и кафе.</p>
-    <h3 class="reel-h">Строительный магазин</h3>
   </div>
-  <div class="reelbox"><div class="reel"><div class="run"><img src="img/s4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s4.jpg" alt="Инструмент" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="Керамогранит" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="Смесители и сантехника" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="Перчатки и расходники" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="Тачки и садовый инвентарь" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="Розетки и выключатели" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="Мебель для ванной" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="Краски" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="Двери и фурнитура" loading="lazy" decoding="async"><img src="img/s4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div></div>
-  <div class="wrap"><h3 class="reel-h alt">Кафе и пекарня</h3></div>
-  <div class="reelbox"><div class="reel rev"><div class="run"><img src="img/c2.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c2.jpg" alt="Зал кафе" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="Пицца" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="Витрина с выпечкой" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="Меренговый рулет" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="Лимонады" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="Салат" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="Торт" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="Лимонады" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="Две пиццы" loading="lazy" decoding="async"><img src="img/c2.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div></div>
-</section>
-
-<section id="partneram">
-  <span class="bgword" aria-hidden="true">вместе</span>
-  <div class="wrap">
-    <h2 class="sec-h rv">Приглашаем к сотрудничеству</h2>
-    <p class="sec-lead rv" style="--d:.1s">Строите, ремонтируете, оснащаете объекты или поставляете товар? Давайте работать вместе: один надёжный магазин рядом вместо поездок по базам. Цены и условия обсуждаем с каждым партнёром отдельно, постоянным идём навстречу.</p>
-    <div class="part">
-      <div class="pshot rv left">
-        <img src="img/s14.jpg" alt="Розетки, выключатели и электротовары в строительном магазине «Колорит»" loading="lazy">
-        <div class="pcard">
-          <p>Администрация торгового центра</p>
-          <a class="ftel" href="tel:+79186364245">8 918 636-42-45</a>
-          <a class="btn sun" href="https://max.ru/u/f9LHodD0cOJHOmtbkHA0nfs62xLyReAZwViSb-hrlRV1LQMEpDwdjq4x9mM">Написать в MAX</a>
-        </div>
-      </div>
-      <div>
-        <ul class="who">
-          <li class="rv"><h3>Строительные организации и застройщики</h3><p>Соберём материалы на объект по вашему списку и привезём. Один заказ и одна машина вместо закупок в пяти местах. Ведёте объект в Адыгее или Краснодарском крае? <a href="montazh/#subpodryad">Возьмём монтаж на субподряд</a>.</p></li>
-          <li class="rv" style="--d:.06s"><h3>Бригады и частные мастера</h3><p>Всё для ремонта и отделки в одном месте: от смесей и крепежа до сантехники и электрики. Заехали по пути на объект и взяли всё сразу.</p></li>
-          <li class="rv" style="--d:.12s"><h3>Мастера по монтажу и укладке</h3><p>Передаём заявки наших покупателей на электрику, отопление, водоснабжение, канализацию и укладку керамогранита. Смету считаете сами, материалы берёте в «Колорите».</p></li>
-          <li class="rv" style="--d:.18s"><h3>Подрядчики и прорабы</h3><p>Регулярные закупки и доставка по Кошехаблю, району и в соседние города и сёла. Наличие проверяете в MAX, не уезжая с объекта.</p></li>
-          <li class="rv" style="--d:.24s"><h3>Организации и предприниматели</h3><p>Хозяйственные товары, инструмент и техника для вашего дела. Закупайтесь рядом, а не возите издалека.</p></li>
-          <li class="rv" style="--d:.3s"><h3>Поставщики и производители</h3><p>Рассмотрим ваши предложения по ассортименту. У нас три магазина и покупатели каждый день.</p></li>
-        </ul>
-        <p class="pnote rv">Не нашли себя в списке? Всё равно напишите или позвоните, договоримся.</p>
-      </div>
-    </div>
-    <p class="psub rv">Почему с «Колоритом» удобно работать</p>
-    <div class="perks rv">
-      <div><h3>Всё в одном месте</h3><p>Смеси, краски, плитка, сантехника, электрика, инструмент, крепёж. Не нужно объезжать полрайона.</p></div>
-      <div><h3>Без выходных</h3><p>Открыты каждый день с 8:00 до 20:00. Закончился материал в воскресенье — приезжайте.</p></div>
-      <div><h3>Привезём на объект</h3><p>Возим везде: по Кошехаблю, району и в соседние города и сёла.</p></div>
-      <div><h3>Цены за минуту</h3><p>Наличие и цены в любое время подскажет <a href="https://max.ru/id010300555521_bot">чат-бот в MAX</a>.</p></div>
-    </div>
-  </div>
+  <div class="reelbox"><div class="reel"><div class="run"><img src="img/s4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c2.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s4.jpg" alt="Инструмент" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="Керамогранит" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="Смесители и сантехника" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="Перчатки и расходники" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="Тачки и садовый инвентарь" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="Розетки и выключатели" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="Мебель для ванной" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="Краски" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="Двери и фурнитура" loading="lazy" decoding="async"><img src="img/c2.jpg" alt="Зал кафе" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="Пицца" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="Витрина с выпечкой" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="Меренговый рулет" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="Лимонады" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="Салат" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="Торт" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="Лимонады" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="Две пиццы" loading="lazy" decoding="async"><img src="img/s4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/s10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c2.jpg" alt="" aria-hidden="true" class="wide" loading="lazy" decoding="async"><img src="img/c3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c4.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c5.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c6.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c8.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c9.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c7.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="img/c10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div></div>
 </section>
 
 <section id="magaziny">
@@ -1261,7 +1229,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <p class="kind">Стройматериалы, инструмент, сантехника, электрика</p>
           <dl>
             <dt>Адрес</dt><dd>аул Кошехабль, ул. Дружбы Народов,&nbsp;39</dd>
-            <dt>Часы</dt><dd>каждый день с 8:00 до 20:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79189238005">8 918 923-80-05</a>, приём заказов</dd>
           </dl>
           <div class="links">
@@ -1276,7 +1243,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <p class="kind">Продукты, посуда, хозтовары и бытовая химия</p>
           <dl>
             <dt>Адрес</dt><dd>аул Кошехабль, ул. Дружбы Народов,&nbsp;45</dd>
-            <dt>Часы</dt><dd>каждый день с 8:00 до 23:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79186364245">8 918 636-42-45</a>, администрация ТЦ</dd>
           </dl>
           <div class="links">
@@ -1291,7 +1257,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <p class="kind">Кафе, пекарня и кондитерская. Доставка еды, навынос, кофе с собой</p>
           <dl>
             <dt>Адрес</dt><dd>аул Кошехабль, рядом с супермаркетом</dd>
-            <dt>Часы</dt><dd>каждый день с 9:00 до 23:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79182914433">8 918 291-44-33</a>, приём заказов</dd>
           </dl>
           <div class="links">
@@ -1306,7 +1271,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <p class="kind">Пицца, шаурма, бургеры, супы и салаты, кофе с собой</p>
           <dl>
             <dt>Адрес</dt><dd>аул Кошехабль, ул. Дружбы Народов,&nbsp;45</dd>
-            <dt>Часы</dt><dd>каждый день с 7:30 до 23:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79189914433">8 918 991-44-33</a>, приём заказов</dd>
             <dt>Меню</dt><dd><a href="menu/">77 позиций с ценами</a></dd>
           </dl>
@@ -1320,7 +1284,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <p class="kind">Пицца, шаурма, бургеры, супы и салаты, кофе с собой</p>
           <dl>
             <dt>Адрес</dt><dd>аул Кошехабль, ул. Дружбы Народов,&nbsp;43В</dd>
-            <dt>Часы</dt><dd>каждый день с 8:00 до 23:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79884745936">8 988 474-59-36</a>, приём заказов</dd>
             <dt>Меню</dt><dd><a href="menu/">77 позиций с ценами</a></dd>
           </dl>
@@ -1436,7 +1399,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <a class="flink" href="stroymaterialy/">Стройматериалы</a>
           <a class="flink" href="menu/">Меню</a>
           <a class="flink" href="montazh/">Монтаж<span class="w"> под ключ</span></a>
-          <a class="flink" href="#partneram">Сотрудничество</a>
+          <a class="flink" href="partneram/">Сотрудничество</a>
         </span>
         <a class="up" href="#">Наверх</a>
       </div>

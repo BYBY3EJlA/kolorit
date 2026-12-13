@@ -908,7 +908,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .dc summary{color:var(--ink);font-weight:500}
 .dc .pr b{font:600 22px/1.15 var(--face);letter-spacing:-.02em}
 .grp{font-size:clamp(39.56px,3.612vw,51.6px)}
-.pl h3,.mk .nm{font:600 17px/1.35 var(--face);letter-spacing:0}
+.pl h3,.pl h4,.mk .nm{font:600 17px/1.35 var(--face);letter-spacing:0}
 .pl .pr b,.opt b,.mk summary b,.ml b{font:600 18px/1.35 var(--face);letter-spacing:-.01em}
 .ml h4{font-weight:500}
 .low{border-radius:2px;background:var(--lamp)}
@@ -1044,7 +1044,23 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   .dc .pr b{font-size:16px}
 }
 @media (max-width:400px){.dc dl div{flex-wrap:wrap;gap:0 10px}.mast>*{min-width:0}}
-
+.dlinks b{white-space:nowrap}
+/* страницы товаров: вид товара слева, описание справа */
+.asm{list-style:none;margin:0;padding:0}
+.asm li{display:grid;grid-template-columns:5fr 7fr;gap:0 56px;padding:26px 0 28px;border-top:1px solid #cbc9c0;scroll-margin-top:100px}
+.asm h3{margin:0;font:600 23px/1.3 var(--face);letter-spacing:-.01em;text-wrap:balance}
+.asm p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:36em}
+.shelf.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
+.cap{margin:14px 0 0;font-size:16px;color:var(--muted)}
+@media (max-width:760px){.asm li{grid-template-columns:1fr;gap:8px;padding:20px 0 22px}.asm h3{font-size:20px}.asm p{font-size:17px}.shelf.three{margin-top:36px;grid-template-columns:repeat(2,minmax(0,1fr))}.shelf.three img:first-child{grid-column:1/-1}}
+/* ссылки на страницы товаров под отделами на главной */
+.prl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
+.prl a{display:block;height:100%;padding:18px 0 20px;border-top:1px solid #cbc9c0;color:inherit;text-decoration:none}
+.prl b{display:block;font:600 19px/1.35 var(--face)}
+.prl span{color:var(--muted);font-size:16px}
+.prl a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:1080px){.prl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.prl{grid-template-columns:1fr;margin-top:36px}}
 </style>
 </head>
 <body>
@@ -1337,6 +1353,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <span class="flinks">
           <a class="flink" href="/dveri/">Двери</a>
           <a class="flink" href="/poly-i-oboi/">Полы и обои</a>
+          <a class="flink" href="/otoplenie/">Отопление</a>
+          <a class="flink" href="/instrument/">Инструмент</a>
+          <a class="flink" href="/santehnika/">Сантехника</a>
+          <a class="flink" href="/stroymaterialy/">Стройматериалы</a>
           <a class="flink" href="/menu/">Меню</a>
           <a class="flink" href="/montazh/">Монтаж<span class="w"> под ключ</span></a>
           <a class="flink" href="/#partneram">Сотрудничество</a>

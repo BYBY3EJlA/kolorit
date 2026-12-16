@@ -1028,8 +1028,8 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 @media (max-width:1160px){
   .top nav{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain}
   .nst:before{display:none}
-  .nsm{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding:0 0 14px}
-  .top nav .nsm a{padding:10px 0;border-top:0;font:500 18px/1.25 var(--face);color:rgba(255,255,255,.86)}
+  .nsm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:0 0 14px}
+  .top nav .nsm a{padding:10px 0;border-top:0;font:500 17px/1.25 var(--face);white-space:normal;color:rgba(255,255,255,.86)}
 }
 
 /* короткая главная (13.12): услуги без описаний, отделы на телефоне плиткой в два столбца, адреса без фото */
@@ -1062,7 +1062,9 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <div class="nsm">
           <a href="dveri/">Двери</a>
           <a href="poly-i-oboi/">Полы и обои</a>
-          <a href="otoplenie/">Отопление и котлы</a>
+          <a href="kotly/">Газовые котлы</a>
+          <a href="otoplenie/">Отопление</a>
+          <a href="generatory/">Генераторы</a>
           <a href="instrument/">Инструмент</a>
           <a href="santehnika/">Сантехника</a>
           <a href="lemark/">Смесители Lemark</a>
@@ -1160,8 +1162,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
       <div class="g5"><img src="img/big_s2.jpg" width="825" height="1100" alt="Торговый зал: стиральные машины, техника, люстры" loading="lazy"><h3>Бытовая техника</h3><p>Холодильники, плиты, мелкая техника.</p></div>
     </div>
     <ul class="prl">
-      <li><a href="otoplenie/"><b>Отопление и котлы</b><span>Котлы, радиаторы, водонагреватели</span></a></li>
-      <li><a href="instrument/"><b>Инструмент и генераторы</b><span>Электро, бензо и ручной</span></a></li>
+      <li><a href="kotly/"><b>Газовые котлы</b><span>Напольные, настенные, дымоходы</span></a></li>
+      <li><a href="otoplenie/"><b>Отопление</b><span>Радиаторы, водонагреватели, трубы</span></a></li>
+      <li><a href="generatory/"><b>Генераторы</b><span>Бензиновые, инверторные, дизельные</span></a></li>
+      <li><a href="instrument/"><b>Инструмент</b><span>Электро, бензо и ручной</span></a></li>
       <li><a href="santehnika/"><b>Сантехника</b><span>Смесители, унитазы, ванны, насосы</span></a></li>
       <li><a href="stroymaterialy/"><b>Смеси и стройматериалы</b><span>Цемент, гипсокартон, металлопрокат</span></a></li>
     </ul>
@@ -1436,7 +1440,9 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <span class="flinks">
           <a class="flink" href="dveri/">Двери</a>
           <a class="flink" href="poly-i-oboi/">Полы и обои</a>
+          <a class="flink" href="kotly/">Газовые котлы</a>
           <a class="flink" href="otoplenie/">Отопление</a>
+          <a class="flink" href="generatory/">Генераторы</a>
           <a class="flink" href="instrument/">Инструмент</a>
           <a class="flink" href="santehnika/">Сантехника</a>
           <a class="flink" href="lemark/">Смесители Lemark</a>

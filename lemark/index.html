@@ -552,6 +552,33 @@
   .q .dmore{display:none}
   .dmore{margin:28px 0 0;text-align:center}
 
+  /* заказ: кнопка в карточке, полоса с суммой внизу экрана и окно заказа (тот же лист справа, что «Контакты»).
+     Кнопки ставит скрипт; заказ уходит сообщением в WhatsApp магазина, на сайте ничего не хранится, кроме списка в браузере покупателя */
+  .lb{margin-top:12px}
+  .ladd{display:block;width:100%;min-height:44px;border:1px solid #a3a199;border-radius:var(--r-ui);background:none;color:var(--ink);font:600 15px/1 var(--face,inherit);cursor:pointer}
+  .ladd:hover{border-color:var(--ink);background:var(--snow,#f3f1ec)}
+  .lq{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;border-radius:var(--r-ui);background:var(--night,#17191a);color:#fff;text-align:center}
+  .lq button{height:44px;padding:0;border:0;background:none;color:inherit;font:400 22px/1 var(--face,inherit);cursor:pointer}
+  .lq b{font-weight:600;font-variant-numeric:tabular-nums}
+  .lq :focus-visible,.lbar :focus-visible{outline-color:var(--lamp,#f2c879)}
+  .lbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 0;background:var(--night,#17191a);color:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  .lbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .lbar p{margin:0;line-height:1.3;color:var(--dim,#bab9b2)}
+  .lbar p b{display:block;font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
+  .lbar .btn{flex:none}
+  .lord ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+  .lord li{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:6px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+  .lord li>div>b{display:block;font-weight:600;line-height:1.3}
+  .lord small{display:block;font-size:14.5px;line-height:1.4;color:var(--muted)}
+  .lord .lp{display:block;margin-top:6px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lsum{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px;font-size:18px}
+  .lsum b{font:800 46px/1 var(--display);letter-spacing:-.005em;white-space:nowrap}
+  .lnote{margin:0 0 22px;font-size:16px;line-height:1.5;color:var(--muted)}
+  .lord .btn{display:flex;width:100%;justify-content:center;text-align:center}
+  .lalt{margin:16px 0 0;font-size:16px;line-height:1.5}
+  .lalt a{white-space:nowrap}
+  .lclr{margin-top:14px;padding:10px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
   /* условия и телефон на тёмном листе */
   .terms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 44px}
   .terms li{padding-top:20px;border-top:5px solid var(--c)}
@@ -609,6 +636,8 @@
     .lc .ph{height:150px;padding:10px}
     .lc .bd{padding:2px 12px 14px}
     .lc h3{font-size:15.5px}
+    .lbar p b{font-size:19px}
+    .lbar .btn{padding-left:18px;padding-right:18px}
     .lc .sp{font-size:13.5px}
   }
 </style>
@@ -2669,6 +2698,23 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 </section>
 </main>
 
+
+<div class="lbar" id="lbar" hidden>
+  <div class="wrap">
+    <p><b id="lbs"></b><span id="lbn"></span></p>
+    <button class="btn sun" id="lbo" type="button">Оформить заказ</button>
+  </div>
+</div>
+<dialog class="ct lord" id="lord" aria-labelledby="lordh">
+  <div class="cthead"><h2 id="lordh" tabindex="-1">Ваш заказ</h2><button class="ctx" type="button" aria-label="Закрыть заказ" data-x></button></div>
+  <ul id="lol"></ul>
+  <p class="lsum"><span>Итого</span><b id="lot"></b></p>
+  <p class="lnote">Отправьте заказ в WhatsApp: продавец перезвонит, подтвердит цену и назовёт срок поставки. На комплект для ванной сделаем скидку.</p>
+  <a class="btn blue" id="low" href="https://wa.me/79186364245" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+  <p class="lalt">Нет WhatsApp? Позвоните и назовите артикулы: <a href="tel:+79189238005">8 918 923-80-05</a></p>
+  <button class="lclr" id="locl" type="button">Очистить заказ</button>
+</dialog>
+
 <footer>
   <div class="wrap" id="kontakty">
     <div class="fcard">
@@ -3007,6 +3053,48 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   inp.addEventListener("input",function(){clearTimeout(t);t=setTimeout(find,140)});
   inp.addEventListener("search",find);
   if(inp.value)find();
+
+  // заказ: покупатель отмечает модели, видит сумму и отправляет список сообщением в WhatsApp магазина.
+  // Список хранится только в его браузере (localStorage), чтобы не пропал при обновлении страницы
+  var KEY="lm-zakaz",WA="79186364245",cart={},lbar=document.getElementById("lbar"),dlg=document.getElementById("lord"),
+      lol=document.getElementById("lol"),low=document.getElementById("low");
+  try{cart=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){cart={}}
+  function rub(n){return String(n).replace(/\B(?=(\d{3})+$)/g,"\u00a0")+"\u00a0₽"}
+  function info(c){var p=c.querySelector(".pr");return{t:c.querySelector("h3").textContent,s:c.querySelector(".sp").textContent,
+    a:c.querySelector(".ar").textContent.replace(/^Арт\.\s*/,""),p:p?+p.textContent.replace(/\D/g,""):0}}
+  function step(id,n){return '<span class="lq" data-id="'+id+'"><button type="button" data-d="-1" aria-label="Убрать одну штуку">−</button><b>'+n+'</b><button type="button" data-d="1" aria-label="Добавить ещё одну штуку">+</button></span>'}
+  function paint(c){var box=c.querySelector(".lb"),n=cart[c.id]||0;
+    if(!box){box=document.createElement("div");box.className="lb";c.querySelector(".bd").appendChild(box)}
+    box.innerHTML=n?step(c.id,n):'<button class="ladd" type="button" data-id="'+c.id+'">В заказ</button>'}
+  function pcs(n){var a=n%10,b=n%100;return n+" "+(a==1&&b!=11?"позиция":a>=2&&a<=4&&(b<12||b>14)?"позиции":"позиций")}
+  function draw(){
+    var rows=[],lines=[],sum=0,count=0,ids=Object.keys(cart).filter(function(id){return cart[id]>0&&document.getElementById(id)}),brief=ids.length>12;
+    ids.forEach(function(id,i){var d=info(document.getElementById(id)),n=cart[id];sum+=d.p*n;count+=n;
+      rows.push('<li><div><b>'+d.t+'</b><small>'+d.s+'</small><small>Арт. '+d.a+', '+rub(d.p)+' за штуку</small></div><div>'+step(id,n)+'<span class="lp">'+rub(d.p*n)+'</span></div></li>');
+      lines.push((i+1)+". Арт. "+d.a+", "+d.t+(brief?"":", "+d.s.split(", ")[0].toLowerCase())+": "+n+" шт. по "+rub(d.p).replace(/\u00a0/g," "))});
+    lol.innerHTML=rows.join("");
+    document.getElementById("lot").textContent=rub(sum);
+    document.getElementById("lbs").textContent=rub(sum);
+    document.getElementById("lbn").textContent="В заказе "+pcs(ids.length)+(count>ids.length?", "+count+" шт.":"");
+    low.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Здравствуйте! Заказ с сайта тцколорит.рф, Lemark:\n"+lines.join("\n")+"\nИтого: "+rub(sum).replace(/\u00a0/g," "));
+    lbar.hidden=!ids.length;document.body.style.paddingBottom=ids.length?lbar.offsetHeight+"px":"";
+    if(!ids.length&&dlg.open)dlg.close();
+    try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
+  }
+  function set(id,n){if(n>0)cart[id]=Math.min(n,99);else delete cart[id];var c=document.getElementById(id);if(c)paint(c);draw()}
+  each.call(cards,paint);draw();
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".ladd,.lq button");if(!b)return;
+    var id=b.getAttribute("data-id")||b.parentNode.getAttribute("data-id"),inCard=b.closest(".lc");
+    set(id,(cart[id]||0)+(b.className==="ladd"?1:+b.getAttribute("data-d")));
+    // кнопку перерисовали: возвращаем фокус на её место, чтобы с клавиатуры можно было нажимать дальше
+    var where=inCard?document.getElementById(id):lol,next=where&&where.querySelector('.lq[data-id="'+id+'"] [data-d="'+(b.getAttribute("data-d")||"1")+'"],.ladd');
+    if(next)next.focus({preventScroll:true})});
+  document.getElementById("lbo").addEventListener("click",function(){dlg.showModal();document.getElementById("lordh").focus()});
+  dlg.addEventListener("click",function(e){var r=dlg.getBoundingClientRect();   // закрываем крестиком или нажатием мимо листа (на затемнение)
+    if(e.target.hasAttribute("data-x")||(e.target===dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))dlg.close()});
+  document.getElementById("locl").addEventListener("click",function(){Object.keys(cart).forEach(function(id){delete cart[id];var c=document.getElementById(id);if(c)paint(c)});draw()});
+  low.addEventListener("click",function(){if(typeof ym==="function"){ym(114763669,"reachGoal","zakaz",{pages:Object.keys(cart).length});ym(114763669,"reachGoal","tovar",{via:"whatsapp"})}});
 })();
 </script>
 </body>

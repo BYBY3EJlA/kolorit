@@ -1048,6 +1048,46 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   .mshots img,.mshots figure:nth-child(1) img,.mshots figure:nth-child(2) img{aspect-ratio:3/4}
   .mshots figure .tag,.mshots figure:nth-child(2) .tag,.mshots figure:nth-child(3) .tag{font-size:13px}
 }
+
+/* ссылки на статьи: список на страницах отделов, в /stati/ и под статьёй */
+.al{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 48px}
+.al a{display:block;height:100%;padding:22px 0 26px;border-top:1px solid #cbc9c0;color:var(--ink);text-decoration:none}
+.al h3{margin:0 0 8px;font:600 21px/1.3 var(--face);letter-spacing:-.01em;text-wrap:balance}
+.al p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.al a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* калькуляторы (kalk.js) */
+.kalk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:0 0 30px;background:var(--floor)}
+.kalk[hidden],.kalk [hidden]{display:none!important}
+.kin{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start;padding:30px 32px 34px}
+.kin>div{display:contents}
+.kalk .kin h2{grid-column:1/-1;margin:0 0 4px;font:800 38px/1 var(--display);letter-spacing:0}
+.kin label{display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:1.3;color:var(--muted)}
+.kin input:not([type=checkbox]),.kin select{width:100%;height:50px;margin-top:6px;padding:0 14px;border:1px solid #8b897f;border-radius:var(--r-ui);background:#fff;color:var(--ink);font:500 18px var(--face)}
+.kin [aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}
+.kin label.wide{grid-column:1/-1}
+.kin label.chk{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;min-height:34px;font-size:16px;color:var(--ink)}
+.kin input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--night)}
+.kres{display:flex;flex-direction:column;padding:30px 32px 34px;background:var(--night);color:var(--snow)}
+.kalk .kres .kbig{margin:0 0 20px;font:800 clamp(38px,3.4vw,50px)/1 var(--display);color:var(--lamp);text-wrap:balance}
+.kalk .kres.err .kbig{font:500 18px/1.45 var(--face);color:#fff}
+.kres dl{margin:0 0 16px}
+.kres dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,.2);font-size:16px}
+.kres dt{color:var(--dim)}
+.kres dd{margin:0;white-space:nowrap;font-weight:600}
+.kalk .kres .knote{margin:0 0 22px;font-size:15px;line-height:1.45;color:var(--dim)}
+.kact{display:grid;gap:10px;margin-top:auto}
+.kact .btn{justify-content:center;text-align:center;padding:0 14px}
+.kact .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.kact .btn.ghost:hover{background:#fff;color:var(--ink)}
+@media (max-width:760px){.kalk{grid-template-columns:minmax(0,1fr)}.kin,.kres{padding:24px 20px 26px}.kalk .kin h2{font-size:34px}}
+@media (max-width:640px){.art .kalk,.kpage .kalk{margin-inline:-20px}}
+/* страницы услуг (19.12.2026): ссылка «Подробнее» под видом работ */
+.jobs .more{padding:0;font-size:17px}
+/* 19.12.2026: в «Товарах» стало 16 пунктов. Одним столбцом список выше экрана ноутбука, поэтому на широком экране он идёт в два столбца, как в меню телефона */
+@media (min-width:1161px){
+  .nsm{display:grid;grid-template-columns:repeat(2,max-content);gap:0 44px;justify-items:start;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -1071,6 +1111,11 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <a href="wasserkraft/">Сантехника WasserKRAFT</a>
           <a href="split/">Сплит-системы</a>
           <a href="stroymaterialy/">Стройматериалы</a>
+          <a href="elektrika/">Электрика</a>
+          <a href="bytovaya-tehnika/">Бытовая техника</a>
+          <a href="hoztovary/">Хозтовары</a>
+          <a href="stati/">Статьи</a>
+          <a href="kalkulyatory/">Калькуляторы</a>
         </div>
       </div>
       <a href="menu/">Меню</a>
@@ -1159,7 +1204,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
       <a class="g5" href="poly-i-oboi/"><img src="img/pl1.jpg" width="600" height="800" alt="Стенд с образцами керамогранита в строительном магазине" loading="lazy"><h3>Полы, плитка и обои</h3><p>Линолеум, ламинат, плитка, керамогранит и обои. Образцы стоят в зале. <u>Подробнее</u></p></a>
       <a class="g7" href="instrument/"><img src="img/big_s4.jpg" width="1200" height="1600" alt="Стеллажи с электроинструментом в строительном магазине" loading="lazy"><h3>Инструмент и стройматериалы</h3><p>Генераторы, шуруповёрты, болгарки, сварка. Рядом смеси, краски, сантехника и электрика. <u>Подробнее</u></p></a>
       <div class="g7"><img src="img/big_p2.jpg" width="1100" height="619" alt="Витрина магазина «Колорит»" loading="lazy"><h3>Товары для дома</h3><p>Посуда, хозтовары и всё для уюта, на втором этаже.</p></div>
-      <div class="g5"><img src="img/big_s2.jpg" width="825" height="1100" alt="Торговый зал: стиральные машины, техника, люстры" loading="lazy"><h3>Бытовая техника</h3><p>Холодильники, плиты, мелкая техника.</p></div>
+      <a class="g5" href="bytovaya-tehnika/"><img src="img/big_s2.jpg" width="825" height="1100" alt="Торговый зал: стиральные машины, техника, люстры" loading="lazy"><h3>Бытовая техника</h3><p>Холодильники, плиты, стиральные машины, мелкая техника. <u>Подробнее</u></p></a>
     </div>
     <ul class="prl">
       <li><a href="dveri/mezhkomnatnye/"><b>Межкомнатные двери</b><span>Экошпон, эмаль, ПЭТ, с ценами</span></a></li>
@@ -1167,13 +1212,24 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
       <li><a href="plitka/"><b>Плитка и керамогранит</b><span>Для пола, ванной и крыльца</span></a></li>
       <li><a href="poly-i-oboi/"><b>Обои и полы</b><span>Линолеум, ламинат, обои</span></a></li>
       <li><a href="kotly/"><b>Газовые котлы</b><span>Напольные, настенные, дымоходы</span></a></li>
-      <li><a href="otoplenie/"><b>Отопление</b><span>Радиаторы, водонагреватели, трубы</span></a></li>
+      <li><a href="otoplenie/"><b>Отопление</b><span>Радиаторы, трубы, тёплый пол</span></a></li>
       <li><a href="generatory/"><b>Генераторы</b><span>Бензиновые, инверторные, дизельные</span></a></li>
       <li><a href="instrument/"><b>Инструмент</b><span>Электро, бензо и ручной</span></a></li>
       <li><a href="santehnika/"><b>Сантехника</b><span>Смесители, унитазы, мебель</span></a></li>
       <li><a href="vanny/"><b>Ванны</b><span>Акриловые, стальные, угловые</span></a></li>
       <li><a href="nasosy/"><b>Насосные станции</b><span>Для колодца, скважины и полива</span></a></li>
-      <li><a href="stroymaterialy/"><b>Смеси и стройматериалы</b><span>Цемент, гипсокартон, металлопрокат</span></a></li>
+      <li><a href="stroymaterialy/"><b>Смеси и стройматериалы</b><span>Цемент, клей, штукатурка</span></a></li>
+      <li><a href="metalloprokat/"><b>Металлопрокат</b><span>Профильная труба, арматура, сетка</span></a></li>
+      <li><a href="uteplitel/"><b>Утеплитель</b><span>Пеноплэкс, минвата, пенопласт</span></a></li>
+      <li><a href="gipsokarton/"><b>Гипсокартон и ОСП</b><span>Листы, профиль, подвесы</span></a></li>
+      <li><a href="kraski/"><b>Краски и эмали</b><span>Для стен, фасада, металла, дерева</span></a></li>
+      <li><a href="vodonagrevateli/"><b>Водонагреватели</b><span>Бойлеры и газовые колонки</span></a></li>
+      <li><a href="bytovaya-tehnika/"><b>Бытовая техника</b><span>Холодильники, плиты, стиральные машины</span></a></li>
+      <li><a href="elektrika/"><b>Электрика</b><span>Кабель, автоматы, розетки, лампы</span></a></li>
+      <li><a href="truby/"><b>Трубы и фитинги</b><span>Полипропилен, канализация, ПНД</span></a></li>
+      <li><a href="krepezh/"><b>Крепёж и расходники</b><span>Саморезы, дюбели, свёрла, диски</span></a></li>
+      <li><a href="hoztovary/"><b>Хозтовары</b><span>Вёдра, тазы, бочки, контейнеры</span></a></li>
+      <li><a href="kalkulyatory/"><b>Калькуляторы</b><span>Обои, плитка, ламинат, бетон, металл</span></a></li>
     </ul>
   </div>
 </section>
@@ -1455,6 +1511,11 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
           <a class="flink" href="wasserkraft/">Сантехника WasserKRAFT</a>
           <a class="flink" href="split/">Сплит-системы</a>
           <a class="flink" href="stroymaterialy/">Стройматериалы</a>
+          <a class="flink" href="elektrika/">Электрика</a>
+          <a class="flink" href="bytovaya-tehnika/">Бытовая техника</a>
+          <a class="flink" href="hoztovary/">Хозтовары</a>
+          <a class="flink" href="stati/">Статьи</a>
+          <a class="flink" href="kalkulyatory/">Калькуляторы</a>
           <a class="flink" href="menu/">Меню</a>
           <a class="flink" href="montazh/">Монтаж<span class="w"> под ключ</span></a>
           <a class="flink" href="partneram/">Сотрудничество</a>

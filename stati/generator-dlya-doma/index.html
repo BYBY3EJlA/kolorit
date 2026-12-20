@@ -1097,12 +1097,30 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .kact .btn.ghost:hover{background:#fff;color:var(--ink)}
 @media (max-width:760px){.kalk{grid-template-columns:minmax(0,1fr)}.kin,.kres{padding:24px 20px 26px}.kalk .kin h2{font-size:34px}}
 @media (max-width:640px){.art .kalk,.kpage .kalk{margin-inline:-20px}}
+@media (max-width:360px){.art .kalk,.kpage .kalk{margin-inline:-16px}}
 /* страницы услуг (19.12.2026): ссылка «Подробнее» под видом работ */
 .jobs .more{padding:0;font-size:17px}
 /* 19.12.2026: в «Товарах» стало 16 пунктов. Одним столбцом список выше экрана ноутбука, поэтому на широком экране он идёт в два столбца, как в меню телефона */
 @media (min-width:1161px){
   .nsm{display:grid;grid-template-columns:repeat(2,max-content);gap:0 44px;justify-items:start;min-width:0}
 }
+
+/* нижняя панель связи на телефоне (build.ps1, ContactBar). Уступает место панели заказа .lbar и не мешает печатать в полях */
+.mbar{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:19;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--night);border-top:1px solid #3b4042;box-shadow:0 -6px 20px rgba(0,0,0,.22)}
+  .hero{min-height:min(calc(100svh - 133px),780px)}
+  .mbar a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 8px;border-radius:var(--r-ui);background:#34383a;color:#fff;font:600 16px/1.2 var(--face);text-align:center;text-decoration:none;white-space:nowrap}
+  .mbar a:active{background:#464b4d}
+  .mbar .hot{background:var(--lamp);color:#241b0b}
+  .mbar .hot:active{background:#ffdb95}
+  .mbar :focus-visible{outline-color:var(--lamp);outline-offset:2px}
+  .lbar:not([hidden])~.mbar,body:has(input:focus,textarea:focus,select:focus) .mbar{display:none}
+}
+@media (max-width:640px){.hero .wrap{gap:190px}}
+@media (max-width:374px){.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{padding:0 4px;font-size:14px}}
+@media print{.mbar{display:none}}
 </style>
 </head>
 <body>
@@ -1402,6 +1420,8 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
   if(ct&&ct.showModal){
     ctb.setAttribute("aria-haspopup","dialog");
     ctb.addEventListener("click",function(e){e.preventDefault();menu(false);ct.showModal();root.classList.add("ctopen")});
+    // «Позвонить» в нижней панели главной открывает тот же список телефонов
+    document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ct]")){e.preventDefault();ctb.click()}});
     ct.addEventListener("click",function(e){if(e.target===ct||e.target.id==="ctx")ct.close()});
     ct.addEventListener("close",function(){root.classList.remove("ctopen")});
   }
@@ -1483,6 +1503,8 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
     // заявка из раздела «Монтаж под ключ», со страницы «Монтаж» или «Двери»: отдельная цель (имя — в data-goal), помимо общей «звонок» или «MAX»
     var g=a.closest("#uslugi,[data-goal]");if(g&&(h.indexOf("tel:")===0||h.indexOf("max.ru/")>-1))ym(114763669,"reachGoal",g.getAttribute("data-goal")||"uslugi",{via:h.indexOf("tel:")===0?"tel":"max"});
     if(h.indexOf("wa.me/")>-1&&a.closest(".any"))ym(114763669,"reachGoal","tovar",{via:"whatsapp"});
+    // нижняя панель на телефоне: WhatsApp — та же цель, что у звонков со страницы; via:"whatsapp_bar" показывает, что нажали в панели
+    if(h.indexOf("wa.me/")>-1&&a.closest(".mbar"))ym(114763669,"reachGoal",a.closest(".mbar").getAttribute("data-goal"),{via:"whatsapp_bar"});
     if(h.indexOf("tel:")===0&&!a.closest(".fdev"))ym(114763669,"reachGoal","call",{phone:h.slice(4)});
     else if(h.indexOf("max.ru/u/")>-1)ym(114763669,"reachGoal","max_admin");
     else if(h.indexOf("max.ru/")>-1)ym(114763669,"reachGoal","max_bot");
@@ -1534,5 +1556,6 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 })();
 </script>
 
+<div class="mbar" role="group" aria-label="Быстрая связь" data-goal="tovar"><a href="tel:+79189238005" aria-label="Позвонить в строительный магазин">Позвонить</a><a href="https://wa.me/79186364245?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83.%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%C2%AB%D0%9A%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BE%D0%BC%D0%B0%C2%BB%3A%20" target="_blank" rel="noopener">WhatsApp</a><a class="hot" href="https://max.ru/id010300555521_bot" aria-label="Узнать наличие в чат-боте MAX">Наличие в MAX</a></div>
 </body>
 </html>

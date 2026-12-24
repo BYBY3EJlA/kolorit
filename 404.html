@@ -8,23 +8,21 @@
 <meta name="theme-color" content="#17191a">
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
-  @font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/sofiacond-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-  @font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/sofiacond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215}
-  @font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/sofia-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-  @font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/sofia-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215}
-  :root{--yellow:#f2c879;--ink:#241b0b;--display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+  @font-face{font-family:Manrope;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+  @font-face{font-family:Manrope;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215}
+  :root{--yellow:#f2c879;--ink:#241b0b;--display:"Manrope","Segoe UI",sans-serif}
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{margin:0;display:flex;flex-direction:column;font:17px/1.6 "Sofia Sans","Segoe UI",Roboto,Arial,sans-serif;color:rgba(255,255,255,.86);background:linear-gradient(#17191a 0,rgba(23,25,26,.5) 45%,rgba(23,25,26,.1) 100%),#17191a url(/img/big_c1.jpg) 50% 60%/cover no-repeat;overflow-x:hidden}
+  body{margin:0;display:flex;flex-direction:column;font:17px/1.6 "Manrope","Segoe UI",Roboto,Arial,sans-serif;color:rgba(255,255,255,.86);background:linear-gradient(#17191a 0,rgba(23,25,26,.5) 45%,rgba(23,25,26,.1) 100%),#17191a url(/img/big_c1.jpg) 50% 60%/cover no-repeat;overflow-x:hidden}
   :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:3px}
   .wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
   header{padding:22px 0}
   header img{display:block;height:44px;width:auto;}
   main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:24px 0 60px}
-  h1{margin:0 0 14px;font:800 clamp(42px,7.912vw,110.1px)/.95 var(--display);letter-spacing:-.005em;color:#fff;max-width:13em;text-wrap:balance}
+  h1{margin:0 0 14px;font:500 clamp(32px,4.5vw,62.76px)/1.1 var(--display);letter-spacing:-.035em;color:#fff;max-width:22.8em;text-wrap:balance}
   p{margin:0 0 28px;max-width:34em;font-size:18px}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .25s,background .25s,border-color .25s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:transform .25s,background .25s,border-color .25s}
   .btn.sun:hover{background:#ffdb95}
   .btn.sun{background:var(--yellow);color:var(--ink)}
   .btn.glass{border-color:rgba(255,255,255,.6);color:#fff}

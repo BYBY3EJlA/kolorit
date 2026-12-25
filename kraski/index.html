@@ -32,6 +32,7 @@
  "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 39","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
  "openingHours":"Mo-Su 08:00-20:00"},
 {"@type":"FAQPage","mainEntity":[
+ {"@type": "Question", "name": "Где купить краску рядом с Курганинском и Лабинском?", "acceptedAnswer": {"@type": "Answer", "text": "Краску для стен, потолка и фасада, эмали, грунт-эмаль по ржавчине, пропитки для дерева, валики и кисти продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05."}},
  {"@type": "Question", "name": "Сколько краски нужно на стены?", "acceptedAnswer": {"@type": "Answer", "text": "Водно-дисперсионной краски уходит примерно 150–200 г на 1 м² за один слой. На комнату с 35 м² стен в два слоя нужно 10–14 кг. Точный расход указан на банке."}},
  {"@type": "Question", "name": "Чем красить забор и ворота?", "acceptedAnswer": {"@type": "Answer", "text": "Грунт-эмалью 3 в 1. Счистите рыхлую ржавчину щёткой, обезжирьте металл и нанесите два слоя. В мороз и под дождём не красьте."}},
  {"@type": "Question", "name": "Можно красить стены сразу после шпаклёвки?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала стену шлифуют, убирают пыль и грунтуют. Без грунта краска ложится пятнами, и её уходит больше."}},
@@ -1397,6 +1398,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .hshots .b{border-radius:0 32px 0 var(--r-ph)}
 .shelf img,.dc,.lc,.places .place{border-radius:14px}
 .dc .ph,.lc .ph{border-radius:14px 14px 0 0;overflow:hidden}
+
+/* прямой ответ «Где купить … в Кошехабле?» в начале страниц товаров (25.12.2026) */
+.otv{display:grid;grid-template-columns:5fr 7fr;gap:12px 56px;margin-bottom:clamp(56px,6vw,88px)}
+.otv h2{margin:0;font:500 clamp(22px,1.95vw,28px)/1.2 var(--display);text-wrap:balance}
+.otv p{margin:0;font-size:18px;line-height:1.6;max-width:36em}
+@media (max-width:760px){.otv{grid-template-columns:1fr}.otv p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1483,6 +1490,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 
 <section class="sheet" id="tovary">
   <div class="wrap">
+    <div class="otv">
+      <h2>Где купить краску рядом с Курганинском и Лабинском?</h2>
+      <p>Краску для стен, потолка и фасада, эмали, грунт-эмаль по ржавчине, пропитки для дерева, валики и кисти продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05.</p>
+    </div>
     <h2 class="sec-h rv">Что есть в магазине</h2>
     <ul class="asm">
       <li class="rv" id="steny"><h3>Для стен и потолка</h3><p>Водно-дисперсионные: обычные и моющиеся, от 1 до 30 кг. COLORINI, LAKRA, «Дедушкина усадьба» и другие марки. <a href="/stati/rashod-kraski-na-1-m2/">Калькулятор краски</a></p></li>
@@ -1670,6 +1681,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <a class="up" href="#">Наверх</a>
       </div>
     </div>
+    <p class="fnote">Доставка стройматериалов: <a href="/kurganinsk/">Курганинск</a>, <a href="/labinsk/">Лабинск</a>, <a href="/giaginskiy-rayon/">Гиагинский район</a>, <a href="/shovgenovskiy-rayon/">Шовгеновский район</a>, <a href="/koshehablskiy-rayon/">Кошехабльский район</a></p>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
     <p class="fdev">Разработка сайта: Тхакахов Мурат, <a href="tel:+79284647234">8 928 464-72-34</a></p>
   </div>

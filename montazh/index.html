@@ -1394,6 +1394,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .hshots .b{border-radius:0 32px 0 var(--r-ph)}
 .shelf img,.dc,.lc,.places .place{border-radius:14px}
 .dc .ph,.lc .ph{border-radius:14px 14px 0 0;overflow:hidden}
+
+/* прямой ответ «Где купить … в Кошехабле?» в начале страниц товаров (25.12.2026) */
+.otv{display:grid;grid-template-columns:5fr 7fr;gap:12px 56px;margin-bottom:clamp(56px,6vw,88px)}
+.otv h2{margin:0;font:500 clamp(22px,1.95vw,28px)/1.2 var(--display);text-wrap:balance}
+.otv p{margin:0;font-size:18px;line-height:1.6;max-width:36em}
+@media (max-width:760px){.otv{grid-template-columns:1fr}.otv p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1786,6 +1792,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <a class="up" href="#">Наверх</a>
       </div>
     </div>
+    <p class="fnote">Доставка стройматериалов: <a href="/kurganinsk/">Курганинск</a>, <a href="/labinsk/">Лабинск</a>, <a href="/giaginskiy-rayon/">Гиагинский район</a>, <a href="/shovgenovskiy-rayon/">Шовгеновский район</a>, <a href="/koshehablskiy-rayon/">Кошехабльский район</a></p>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
     <p class="fdev">Разработка сайта: Тхакахов Мурат, <a href="tel:+79284647234">8 928 464-72-34</a></p>
   </div>

@@ -32,6 +32,7 @@
  "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 39","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
  "openingHours":"Mo-Su 08:00-20:00"},
 {"@type":"FAQPage","mainEntity":[
+ {"@type": "Question", "name": "Где купить утеплитель рядом с Курганинском и Лабинском?", "acceptedAnswer": {"@type": "Answer", "text": "Пеноплэкс, минеральную вату, пенопласт, пароизоляцию и мембраны продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05."}},
  {"@type": "Question", "name": "Что лучше: пеноплэкс или минвата?", "acceptedAnswer": {"@type": "Answer", "text": "Они для разных мест. Пеноплэкс не боится воды и нагрузки, его кладут под стяжку и на фундамент. Минвата не горит и пропускает пар, она подходит для чердака, стен и перегородок."}},
  {"@type": "Question", "name": "Какой толщины брать утеплитель на чердак?", "acceptedAnswer": {"@type": "Answer", "text": "Для Адыгеи и Краснодарского края 150–200 мм, это три или четыре слоя по 50 мм. Швы нижнего слоя закрывают следующим."}},
  {"@type": "Question", "name": "Сколько упаковок нужно?", "acceptedAnswer": {"@type": "Answer", "text": "Площадь в метрах указана на упаковке для одного слоя. Умножьте площадь помещения на число слоёв, добавьте 5% и разделите на метры в упаковке."}},
@@ -1396,6 +1397,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .hshots .b{border-radius:0 32px 0 var(--r-ph)}
 .shelf img,.dc,.lc,.places .place{border-radius:14px}
 .dc .ph,.lc .ph{border-radius:14px 14px 0 0;overflow:hidden}
+
+/* прямой ответ «Где купить … в Кошехабле?» в начале страниц товаров (25.12.2026) */
+.otv{display:grid;grid-template-columns:5fr 7fr;gap:12px 56px;margin-bottom:clamp(56px,6vw,88px)}
+.otv h2{margin:0;font:500 clamp(22px,1.95vw,28px)/1.2 var(--display);text-wrap:balance}
+.otv p{margin:0;font-size:18px;line-height:1.6;max-width:36em}
+@media (max-width:760px){.otv{grid-template-columns:1fr}.otv p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1482,6 +1489,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 
 <section class="sheet" id="tovary">
   <div class="wrap">
+    <div class="otv">
+      <h2>Где купить утеплитель рядом с Курганинском и Лабинском?</h2>
+      <p>Пеноплэкс, минеральную вату, пенопласт, пароизоляцию и мембраны продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05.</p>
+    </div>
     <h2 class="sec-h rv">Что есть в магазине</h2>
     <ul class="asm">
       <li class="rv" id="penopleks"><h3>Пеноплэкс</h3><p>Плиты 20, 30, 40, 50 и 100 мм. Для фундамента, цоколя, отмостки и пола под стяжку.</p></li>
@@ -1666,6 +1677,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <a class="up" href="#">Наверх</a>
       </div>
     </div>
+    <p class="fnote">Доставка стройматериалов: <a href="/kurganinsk/">Курганинск</a>, <a href="/labinsk/">Лабинск</a>, <a href="/giaginskiy-rayon/">Гиагинский район</a>, <a href="/shovgenovskiy-rayon/">Шовгеновский район</a>, <a href="/koshehablskiy-rayon/">Кошехабльский район</a></p>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
     <p class="fdev">Разработка сайта: Тхакахов Мурат, <a href="tel:+79284647234">8 928 464-72-34</a></p>
   </div>

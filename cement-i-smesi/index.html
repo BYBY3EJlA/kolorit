@@ -32,6 +32,7 @@
  "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 39","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
  "openingHours":"Mo-Su 08:00-20:00"},
 {"@type":"FAQPage","mainEntity":[
+ {"@type": "Question", "name": "Где купить цемент рядом с Курганинском и Лабинском?", "acceptedAnswer": {"@type": "Answer", "text": "Цемент М500, клей для плитки, штукатурку, шпаклёвку и наливной пол продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05."}},
  {"@type": "Question", "name": "Сколько плиточного клея нужно на 1 м²?", "acceptedAnswer": {"@type": "Answer", "text": "Примерно 4–6 кг при слое 3–4 мм. Мешка 25 кг хватает на 4–6 м². Точный расход указан на упаковке и зависит от размера плитки и ровности стены."}},
  {"@type": "Question", "name": "Сколько мешков цемента на куб бетона?", "acceptedAnswer": {"@type": "Answer", "text": "На 1 м³ бетона М200 уходит 5–6 мешков по 50 кг, на М250 уходит 6–7, на М300 уходит 7–8."}},
  {"@type": "Question", "name": "Чем цемент Д0 отличается от Д20?", "acceptedAnswer": {"@type": "Answer", "text": "Д0 без добавок, Д20 содержит до 20% минеральных добавок. Марка прочности у них может быть одинаковой, М500."}},
@@ -1396,6 +1397,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .hshots .b{border-radius:0 32px 0 var(--r-ph)}
 .shelf img,.dc,.lc,.places .place{border-radius:14px}
 .dc .ph,.lc .ph{border-radius:14px 14px 0 0;overflow:hidden}
+
+/* прямой ответ «Где купить … в Кошехабле?» в начале страниц товаров (25.12.2026) */
+.otv{display:grid;grid-template-columns:5fr 7fr;gap:12px 56px;margin-bottom:clamp(56px,6vw,88px)}
+.otv h2{margin:0;font:500 clamp(22px,1.95vw,28px)/1.2 var(--display);text-wrap:balance}
+.otv p{margin:0;font-size:18px;line-height:1.6;max-width:36em}
+@media (max-width:760px){.otv{grid-template-columns:1fr}.otv p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1485,6 +1492,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 
 <section class="sheet" id="tovary">
   <div class="wrap">
+    <div class="otv">
+      <h2>Где купить цемент рядом с Курганинском и Лабинском?</h2>
+      <p>Цемент М500, клей для плитки, штукатурку, шпаклёвку и наливной пол продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05.</p>
+    </div>
     <h2 class="sec-h rv">Что есть в магазине</h2>
     <ul class="asm">
       <li class="rv" id="cement"><h3>Цемент М500</h3><p>Новорос и Цемрос в мешках 25 и 50 кг, для мелкого ремонта фасовка 2 и 5 кг. <a href="/stati/skolko-cementa-na-kub-betona/">Сколько мешков на куб бетона</a></p></li>
@@ -1675,6 +1686,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <a class="up" href="#">Наверх</a>
       </div>
     </div>
+    <p class="fnote">Доставка стройматериалов: <a href="/kurganinsk/">Курганинск</a>, <a href="/labinsk/">Лабинск</a>, <a href="/giaginskiy-rayon/">Гиагинский район</a>, <a href="/shovgenovskiy-rayon/">Шовгеновский район</a>, <a href="/koshehablskiy-rayon/">Кошехабльский район</a></p>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
     <p class="fdev">Разработка сайта: Тхакахов Мурат, <a href="tel:+79284647234">8 928 464-72-34</a></p>
   </div>

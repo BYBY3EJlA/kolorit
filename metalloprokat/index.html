@@ -32,6 +32,7 @@
  "address":{"@type":"PostalAddress","streetAddress":"ул. Дружбы Народов, 39","addressLocality":"аул Кошехабль","addressRegion":"Республика Адыгея","addressCountry":"RU"},
  "openingHours":"Mo-Su 08:00-20:00"},
 {"@type":"FAQPage","mainEntity":[
+ {"@type": "Question", "name": "Где купить профильную трубу и арматуру рядом с Курганинском и Лабинском?", "acceptedAnswer": {"@type": "Answer", "text": "Профильную и круглую трубу, арматуру, швеллер, уголок, полосу и сетку продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05."}},
  {"@type": "Question", "name": "Какая труба нужна для забора?", "acceptedAnswer": {"@type": "Answer", "text": "На столбы обычно берут 60×60 мм со стенкой 2–3 мм, на поперечины 40×20 мм со стенкой 2 мм. Для ворот столбы делают толще, 80×80 или 100×100 мм."}},
  {"@type": "Question", "name": "Какая труба нужна для навеса?", "acceptedAnswer": {"@type": "Answer", "text": "Для навеса на одну машину на стойки часто ставят 80×80 мм, на обвязку 60×40 мм, на обрешётку 40×20 мм. Точные размеры зависят от пролёта, кровли и ветра, для большого навеса нужен расчёт."}},
  {"@type": "Question", "name": "Можно купить не целую трубу?", "acceptedAnswer": {"@type": "Answer", "text": "Скажите продавцу, сколько метров нужно: он подскажет, можно ли отрезать."}},
@@ -1396,6 +1397,12 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 .hshots .b{border-radius:0 32px 0 var(--r-ph)}
 .shelf img,.dc,.lc,.places .place{border-radius:14px}
 .dc .ph,.lc .ph{border-radius:14px 14px 0 0;overflow:hidden}
+
+/* прямой ответ «Где купить … в Кошехабле?» в начале страниц товаров (25.12.2026) */
+.otv{display:grid;grid-template-columns:5fr 7fr;gap:12px 56px;margin-bottom:clamp(56px,6vw,88px)}
+.otv h2{margin:0;font:500 clamp(22px,1.95vw,28px)/1.2 var(--display);text-wrap:balance}
+.otv p{margin:0;font-size:18px;line-height:1.6;max-width:36em}
+@media (max-width:760px){.otv{grid-template-columns:1fr}.otv p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1482,6 +1489,10 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
 
 <section class="sheet" id="tovary">
   <div class="wrap">
+    <div class="otv">
+      <h2>Где купить профильную трубу и арматуру рядом с Курганинском и Лабинском?</h2>
+      <p>Профильную и круглую трубу, арматуру, швеллер, уголок, полосу и сетку продаёт строительный магазин «Колорит» в ауле Кошехабль, ул. Дружбы Народов, 39. Выгоднее заехать к нам или заказать доставку: привезём в Курганинск за 750 ₽, возим и в Лабинск, Гиагинскую, Дондуковскую, Хакуринохабль и другие станицы и аулы. Работаем каждый день с 8:00 до 20:00, телефон 8 918 923-80-05.</p>
+    </div>
     <h2 class="sec-h rv">Что есть в магазине</h2>
     <ul class="asm">
       <li class="rv" id="truba"><h3>Профильная труба</h3><p>Квадратная от 15×15 до 120×120 мм и прямоугольная от 30×20 до 80×40 мм, стенка от 1,5 до 4 мм. Длина 6 и 12 м. <a href="/stati/ves-profilnoy-truby/">Таблица веса и калькулятор</a></p></li>
@@ -1668,6 +1679,7 @@ footer{margin-top:0;border-radius:0;padding:var(--pad) 0 36px;background:var(--n
         <a class="up" href="#">Наверх</a>
       </div>
     </div>
+    <p class="fnote">Доставка стройматериалов: <a href="/kurganinsk/">Курганинск</a>, <a href="/labinsk/">Лабинск</a>, <a href="/giaginskiy-rayon/">Гиагинский район</a>, <a href="/shovgenovskiy-rayon/">Шовгеновский район</a>, <a href="/koshehablskiy-rayon/">Кошехабльский район</a></p>
     <p class="fnote">Сайт использует файлы cookie и сервис «Яндекс Метрика», чтобы считать посещения и понимать, что на сайте удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. <a href="/politika.html">Политика обработки персональных данных</a></p>
     <p class="fdev">Разработка сайта: Тхакахов Мурат, <a href="tel:+79284647234">8 928 464-72-34</a></p>
   </div>
